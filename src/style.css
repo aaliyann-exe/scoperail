@@ -4,7 +4,7 @@
 
 :root{font-family:"Plus Jakarta Sans",Arial,sans-serif;color:var(--text-primary);background:var(--bg-canvas);-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
-body{margin:0}
+body{margin:0;background:var(--bg-canvas)}
 button,select,summary,a{touch-action:manipulation}
 button:not(:disabled),summary,select{cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
@@ -174,9 +174,9 @@ select option{background:var(--bg-well);color:var(--text-primary)}
 @media(max-width:1180px){.instrument{gap:9px;padding:0 10px}.wide{display:none}.instrument nav{gap:9px}.bar-actions{gap:4px}.projects button{padding-inline:6px}.ledger th:nth-child(4){width:77px}.ledger th:nth-child(5){width:120px}.work-split{grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr)}}
 @media(max-width:970px){.instrument{flex-wrap:wrap;padding-block:5px;gap:6px 14px}.instrument nav{order:4;width:100%;min-height:28px}.desk{height:auto;min-height:0}.work-split{min-height:560px;height:72dvh}.heat-body{grid-template-columns:1fr 1.2fr;gap:5px}.sim-body{gap:10px}.heat-total strong,.forecast strong{font-size:1.3rem}.ledger th:nth-child(2),.ledger td:nth-child(2){display:none}}
 @media(max-width:760px){.desk{padding-inline:8px}.telemetry{grid-template-columns:1fr 1.1fr}.heat-body{grid-template-columns:1fr}.heat-total{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px}.heat-total span{display:none}.calendar{justify-self:start}.sim-body{grid-template-columns:1fr}.scatter{border:0;padding:0}.scatter svg{height:67px}.sim-body,.heat-body{padding:10px}.heat-footer{flex-wrap:wrap;gap:5px}.work-split{display:flex;flex-direction:column;height:auto;min-height:0}.ledger-scroll{max-height:56vh}.inspector-scroll{overflow:visible}.ledger th:nth-child(2),.ledger td:nth-child(2){display:table-cell}.rail-status{flex-wrap:wrap;gap:4px 10px;padding-block:4px}.bar-actions{margin-left:0}.desk-heading{padding-top:9px}}
-@media(max-width:590px){.instrument{justify-content:space-between}.bar-actions{order:4;width:100%;justify-content:space-between}.instrument nav{width:auto;order:3;min-height:26px}.telemetry{grid-template-columns:1fr}.heat-body,.sim-body{grid-template-columns:1fr 1.15fr}.heat-total{display:grid}.scatter svg{height:auto}.tile-head{height:37px}.ledger th:nth-child(2),.ledger td:nth-child(2){display:none}.ledger th:nth-child(3){width:44px}.ledger th:nth-child(4){width:65px}.ledger th:nth-child(5){width:105px}.ledger td,.ledger th{padding-inline:4px}.ledger th:first-child,.ledger td:first-child{padding-left:7px}.filters{flex-wrap:wrap}.find{min-width:115px}.heading-stats{font-size:.66rem}.filters input,.ask-dialog textarea,.command-search input{font-size:16px}.rail-status .history{margin-left:0}}
+@media(max-width:590px){.instrument{justify-content:space-between}.bar-actions{order:4;width:100%;justify-content:space-between}.instrument nav{width:auto;order:3;min-height:26px}.telemetry{grid-template-columns:1fr}.heat-body,.sim-body{grid-template-columns:1fr 1.15fr}.heat-total{display:grid}.scatter svg{height:auto}.tile-head{height:37px}.ledger th:nth-child(2),.ledger td:nth-child(2){display:none}.ledger th:nth-child(3){width:42px}.ledger th:nth-child(4){width:76px}.ledger th:nth-child(5){width:102px}.ledger th{white-space:nowrap}.ledger td,.ledger th{padding-inline:4px}.ledger th:first-child,.ledger td:first-child{padding-left:7px}.filters{flex-wrap:wrap}.find{min-width:115px}.heading-stats{font-size:.66rem}.filters input,.ask-dialog textarea,.command-search input{font-size:16px}.rail-status .history{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
-@media print{.instrument,.rail-status,.sr-modal{display:none!important}.workspace,.workspace main{display:block}}
+@media print{body{background:#fff}.instrument,.rail-status,.sr-modal{display:none!important}.workspace,.workspace main{display:block}}
 @media(max-width:590px){.bar-actions{flex-wrap:wrap;justify-content:flex-start}.ledger .pill{gap:3px;padding-inline:4px}.ledger td.number input{width:2.4em}}
 
 .bar-actions .export-menu .danger-item{color:var(--danger)}
