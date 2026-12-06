@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+:root { color-scheme: dark; font-family: "Plus Jakarta Sans", sans-serif; color: var(--text-primary); background: var(--bg-sidebar); }
+.shell { min-height: 100dvh; display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+aside { padding: 24px 16px; }
+.brand, nav a, header { display: flex; align-items: center; gap: 10px; }
+.brand { font-size: 21px; font-weight: 700; letter-spacing: -.04em; padding: 0 12px 30px; }
+nav { display: grid; gap: 4px; }
+nav a { padding: 10px 12px; border-radius: 6px; color: var(--text-muted); font-size: 13px; font-weight: 600; }
+nav svg { width: 16px; height: 16px; flex: none; }
+nav a:hover, nav a.router-link-exact-active { background: var(--bg-elevated); color: var(--text-primary); }
+:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+main { margin: 8px 8px 8px 0; background: var(--bg-canvas); border: 1px solid var(--border-hairline); border-radius: 12px; min-width: 0; }
+header { min-height: 56px; border-bottom: 1px solid var(--border-subtle); padding: 0 24px; font-size: 13px; color: var(--text-secondary); }
+.desk { padding: clamp(20px, 4vw, 48px); }
+h1 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; font-weight: 600; margin-bottom: 24px; }
+.panel { border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-card-subtle); padding: 24px; }
+h2 { font-weight: 600; margin-bottom: 12px; }
+p { font-size: 14px; color: var(--text-muted); overflow-wrap: anywhere; }
+code, .numeric { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .shell { display: flex; flex-direction: column; }
+  aside { padding: 12px 8px; }
+  .brand { padding: 0 8px 12px; }
+  nav { display: flex; flex-wrap: wrap; }
+  main { flex: 1; margin: 0 8px 8px; }
+}
