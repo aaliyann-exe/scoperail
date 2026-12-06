@@ -6,6 +6,7 @@ import { projects, channels, statusColor, statusOf, dateLabel, money, type Proje
 import BurnHeatmap from '@/components/visuals/BurnHeatmap.vue'
 import PolicySimulator from '@/components/visuals/PolicySimulator.vue'
 import ForensicInspector from '@/components/shell/ForensicInspector.vue'
+import { useCountUp } from '@/utils/useCountUp'
 const props=defineProps<{project:ProjectFilter}>()
 const store=useScopeStore()
 const query=ref(''), status=ref(''), channel=ref(''), date=ref(''), sort=ref('Newest')
@@ -17,6 +18,10 @@ const rescuedUsd=computed(()=>rescued.value.reduce((s,r)=>s+r.burnUsd,0))
 const exposureHours=computed(()=>open.value.reduce((s,r)=>s+r.hours,0))
 const exposurePkr=computed(()=>open.value.reduce((s,r)=>s+r.burnPkr,0))
 const forecastMargin=computed(()=>open.value.length?Math.min(...open.value.map(r=>r.projectedMarginPct)):null)
+const rescuedPkrAnim=useCountUp(()=>rescuedPkr.value)
+const rescuedUsdAnim=useCountUp(()=>rescuedUsd.value)
+const marginAnim=useCountUp(()=>forecastMargin.value??0)
+const exposurePkrAnim=useCountUp(()=>exposurePkr.value)
 const breach=computed(()=>forecastMargin.value!==null && forecastMargin.value<store.minMarginFloorPct)
 const mix=computed(()=>{
   const n=scoped.value.length||1
@@ -65,9 +70,9 @@ function decide(row:{id:string},e:Event){
 <template><div class="desk">
   <div class="desk-heading"><div><small class="kicker"><i class="live-dot"/> {{project==='all'?'Agency workspace':projects[project]+' workspace'}}</small><h1>Firewall desk</h1></div><div class="heading-stats"><b>{{open.length}}</b> open <span>/</span> <b>{{scoped.length}}</b> requests</div></div>
   <section class="hero-ribbon" aria-label="Financial summary">
-    <div class="hero-metric-primary"><small class="mono">PKR RESCUED · PROTECTED FROM UNPAID SCOPE</small><strong><em>PKR</em> {{money(rescuedPkr)}}</strong><span class="mono">≈ USD {{money(rescuedUsd)}} · {{rescued.length}} asks resolved</span></div>
-    <div class="hero-cell"><small class="mono">MARGIN FORECAST</small><strong class="mono" :class="breach?'bad':'ok'">{{forecastMargin===null?'—':forecastMargin.toFixed(1)+'%'}}</strong><span class="mono">floor {{store.minMarginFloorPct}}% · <b :class="breach?'bad':'ok'">{{forecastMargin===null?'no open asks':breach?'▼ BREACH':'▲ SAFE'}}</b></span></div>
-    <div class="hero-cell"><small class="mono">OPEN UNBILLED EXPOSURE</small><strong class="mono warn">{{exposureHours}}h</strong><span class="mono">PKR {{money(exposurePkr)}} at risk · {{open.length}} asks</span></div>
+    <div class="hero-metric-primary"><small class="mono">PKR RESCUED · PROTECTED FROM UNPAID SCOPE</small><strong><em>PKR</em> {{money(Math.round(rescuedPkrAnim))}}</strong><span class="mono">≈ USD {{money(Math.round(rescuedUsdAnim))}} · {{rescued.length}} asks resolved</span></div>
+    <div class="hero-cell"><small class="mono">MARGIN FORECAST</small><strong class="mono" :class="breach?'bad':'ok'">{{forecastMargin===null?'—':marginAnim.toFixed(1)+'%'}}</strong><span class="mono">floor {{store.minMarginFloorPct}}% · <b :class="breach?'bad':'ok'">{{forecastMargin===null?'no open asks':breach?'▼ BREACH':'▲ SAFE'}}</b></span></div>
+    <div class="hero-cell"><small class="mono">OPEN UNBILLED EXPOSURE</small><strong class="mono warn">{{exposureHours}}h</strong><span class="mono">PKR {{money(Math.round(exposurePkrAnim))}} at risk · {{open.length}} asks</span></div>
     <div class="hero-cell verdict"><small class="mono">VERDICT MIX</small><div class="verdict-bar" role="img" :aria-label="mix.map(m=>m.label+' '+m.n).join(', ')"><i v-for="m in mix" :key="m.k" :class="m.k" :style="{flexGrow:m.n}"/></div><span class="mono"><template v-for="m in mix" :key="m.k"><i class="sw" :class="m.k"/>{{m.label}} {{m.n}} </template></span></div>
   </section>
   <div class="telemetry"><BurnHeatmap :requests="scoped" :date="date" @filter="date=$event"/><PolicySimulator :requests="scoped" @select="jump"/></div>
@@ -113,5 +118,6 @@ function decide(row:{id:string},e:Event){
 .desk .request-line{font-family:var(--sans);font-size:.9rem;font-weight:600}
 @media(hover:hover){.desk .ledger tr:not(.selected):hover td{background:var(--bg-canvas)}}
 @media(max-width:1000px){.hero-ribbon{grid-template-columns:1fr 1fr}.hero-ribbon>div:first-child{grid-column:1/-1}.hero-ribbon>div:nth-child(n+3){border-top:1px solid var(--border-hairline)}.hero-ribbon>div:nth-child(2){border-left:0;border-top:1px solid var(--border-hairline)}.desk .work-split{height:auto}}
-@media(prefers-reduced-motion:reduce){.verdict-bar i{transition:none}}
+.verdict-seg{transition:width 380ms cubic-bezier(0.16,1,0.3,1)}
+@media(prefers-reduced-motion:reduce){.verdict-bar i,.verdict-seg{transition:none}}
 </style>

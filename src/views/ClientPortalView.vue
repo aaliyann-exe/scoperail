@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useScopeStore } from '@/stores/scopeStore'
 import type { ClientRequest, ProjectId } from '@/types/scope'
 import { matchSwaps } from '@/utils/swapMatcher'
+import { useCountUp } from '@/utils/useCountUp'
 import LegalAddendum from '@/components/portal/LegalAddendum.vue'
 import { canResolve, clauseLabel, decodePayload, encodePayload, loadSeal, money, openRequests, printAddendum, projects, saveSeal, sealHash, usd, utcStamp, type Seal } from '@/components/portal/workspace'
 
@@ -63,6 +64,8 @@ watch(() => [latest.value, req.value?.id] as const, ([redirect, requestId]) => {
   if (redirect && requestId) void router.replace(location(requestId))
 }, { immediate: true })
 
+const burnPkrAnim = useCountUp(() => req.value?.burnPkr ?? 0)
+const burnUsdAnim = useCountUp(() => req.value?.burnUsd ?? 0)
 const clauses = computed(() => store.clauses.filter(c => req.value?.clauseIds.includes(c.id)))
 const modules = computed(() => store.modules.filter(m => req.value?.moduleIds.includes(m.id)))
 const bundles = computed(() => {
@@ -203,8 +206,8 @@ const signedDate = computed(() => req.value ? req.value.createdAt.slice(0, 10) :
         <div class="options">
           <section class="sheet opt a">
             <span class="eyebrow">Option A · Paid change order</span>
-            <strong class="price serif">+{{ money(req.burnPkr) }}</strong>
-            <p class="mono usd">{{ usd(req.burnUsd) }}</p>
+            <strong class="price serif">+{{ money(Math.round(burnPkrAnim)) }}</strong>
+            <p class="mono usd">{{ usd(Math.round(burnUsdAnim)) }}</p>
             <dl class="facts"><div><dt>Delivery slip</dt><dd class="mono">+{{ req.slipDays }} days</dd></div><div><dt>Added effort</dt><dd class="mono">{{ req.hours }} h</dd></div>
               <div><dt>Clauses</dt><dd class="mono">{{ clauses.map(c => clauseLabel(c.id)).join(', ') || '—' }}</dd></div></dl>
             <p class="muted">Extend delivery and keep the planned backlog untouched.</p>
@@ -339,5 +342,7 @@ button.swap { background: var(--success); border-color: var(--success); }
 .note.ok { color: var(--success); border-color: var(--success); background: var(--bg-card-subtle); }
 a { color: var(--border-focus); }
 @media (max-width: 760px) { .options { grid-template-columns: 1fr; } .opt.b .eyebrow { max-width: none; padding-top: 28px; } }
-@media (prefers-reduced-motion: reduce) { .paper * { transition: none !important; } }
+@keyframes srStamp { from { transform: scale(1.05); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .receipt .sigbox { animation: srStamp 240ms ease-out both; } }
+@media (prefers-reduced-motion: reduce) { .paper * { transition: none !important; animation: none !important; } }
 </style>

@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useScopeStore } from '@/stores/scopeStore'
 import type { PersonaRole, ProjectId } from '@/types/scope'
 import { money, openRequests, projects } from '@/components/portal/workspace'
+import { useCountUp } from '@/utils/useCountUp'
 
 const store = useScopeStore()
 const router = useRouter()
@@ -24,6 +25,9 @@ const avgMargin = computed(() => {
   const rows = done.length ? done : store.requests
   return rows.length ? rows.reduce((s, r) => s + r.projectedMarginPct, 0) / rows.length : 0
 })
+const rescuedAnim = useCountUp(() => store.rescuedBurnPkr)
+const clausesAnim = useCountUp(() => activeClauses.value)
+const marginAnim = useCountUp(() => avgMargin.value)
 const plans = [
   { name: 'Boutique Studio', price: 'PKR 18k/mo', roi: 'Pays for itself on the first blocked 6-hour change order.' },
   { name: 'Delivery Agency', price: 'PKR 45k/mo', roi: 'One recovered 20-hour request covers a full year of seats.' },
@@ -83,10 +87,10 @@ function demo(persona: PersonaRole) { role.value = persona; fill(); go(DEMO.emai
       <p class="dek sr-r" style="--i:2">ScopeRail reads every WhatsApp ask against the signed SOW, prices the damage in hours and rupees, and hands the client a one-click paid order or a zero-cost swap.</p>
 
       <dl class="proof sr-r" style="--i:3" aria-label="Live proof from this workspace">
-        <div><dt>PKR rescued</dt><dd>{{ money(store.rescuedBurnPkr) }}</dd>
+        <div><dt>PKR rescued</dt><dd>{{ money(Math.round(rescuedAnim)) }}</dd>
           <dd class="split"><span v-for="p in rescuedBy" :key="p.id">{{ p.name }} {{ money(p.pkr) }}</span></dd></div>
-        <div><dt>Clauses defended</dt><dd>{{ activeClauses }}</dd><dd class="split"><span>active in signed SOWs</span></dd></div>
-        <div><dt>Avg margin protected</dt><dd>{{ avgMargin.toFixed(1) }}%</dd><dd class="split"><span>across resolved requests</span></dd></div>
+        <div><dt>Clauses defended</dt><dd>{{ Math.round(clausesAnim) }}</dd><dd class="split"><span>active in signed SOWs</span></dd></div>
+        <div><dt>Avg margin protected</dt><dd>{{ marginAnim.toFixed(1) }}%</dd><dd class="split"><span>across resolved requests</span></dd></div>
       </dl>
 
       <table class="plans sr-r" style="--i:4">
@@ -144,7 +148,14 @@ function demo(persona: PersonaRole) { role.value = persona; fill(); go(DEMO.emai
 .broadsheet { padding: clamp(28px, 5vw, 80px); display: grid; align-content: start; gap: 32px; border-right: 1px solid var(--border-hairline); min-width: 0; }
 .mast { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-block: 2px solid var(--text-primary); padding: 8px 0; font: 500 11px/1 var(--mono); letter-spacing: .14em; }
 h1 { margin: 0; font: 700 clamp(40px, 5.6vw, 84px)/1 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
-h1 em { color: #F5F5F7; font-style: normal; border-bottom: 1px solid var(--border-strong); padding-bottom: 2px; }
+h1 em { position: relative; color: #F5F5F7; font-style: normal; padding-bottom: 2px; }
+h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--border-strong); transform-origin: left; }
+@keyframes srLineUp { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
+@keyframes srSweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  h1.sr-r { animation: srLineUp 480ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: 60ms; }
+  h1 em::after { animation: srSweep 600ms cubic-bezier(0.16, 1, 0.3, 1) 520ms both; }
+}
 .dek { margin: 0; max-width: 56ch; color: var(--text-secondary); font-size: 16px; text-wrap: pretty; }
 .proof { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--text-primary); }
 .proof > div { padding: 14px 16px 14px 0; display: grid; align-content: start; gap: 4px; min-width: 0; }
