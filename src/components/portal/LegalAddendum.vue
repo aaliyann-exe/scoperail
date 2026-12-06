@@ -2,9 +2,10 @@
 import { computed } from 'vue'
 import { useScopeStore } from '@/stores/scopeStore'
 import type { ClientRequest, ProjectId } from '@/types/scope'
-import { clauseLabel, money, projects, usd } from './workspace'
+import { clauseLabel, money, projects, usd, utcStamp, type Seal } from './workspace'
 
-const props = defineProps<{ project: ProjectId; records: ClientRequest[] }>()
+const props = defineProps<{ project: ProjectId; records: ClientRequest[]; seals?: Record<string, Seal | null> }>()
+const sealed = (r: ClientRequest) => props.seals?.[r.id] ?? null
 const store = useScopeStore()
 const swapped = (r: ClientRequest) => r.resolution === 'swapped'
 const fee = (r: ClientRequest) => swapped(r) ? 0 : r.burnPkr
@@ -63,7 +64,11 @@ const itemRows = (r: ClientRequest) => r.tradedItemIds.map(id => ({ id, item: st
         <section class="signoff">
           <h2>Sign-off</h2>
           <div class="sig">
-            <div><span class="line"></span><p>Client stakeholder · {{ projects[project] }}</p><p class="ref">Date: ____ / ____ / ________</p></div>
+            <div v-if="records.length === 1 && sealed(records[0])" class="sealed">
+              <p class="signed">{{ sealed(records[0])!.name }}</p><span class="line"></span>
+              <p>Client stakeholder · {{ projects[project] }}</p>
+              <p class="ref">{{ utcStamp(sealed(records[0])!.signedAt) }} · SEAL {{ sealed(records[0])!.hash }}</p></div>
+            <div v-else><span class="line"></span><p>Client stakeholder · {{ projects[project] }}</p><p class="ref">Date: ____ / ____ / ________</p></div>
             <div><span class="line"></span><p>Agency project manager · ScopeRail</p><p class="ref">Date: ____ / ____ / ________</p></div>
           </div>
         </section>
@@ -76,25 +81,27 @@ const itemRows = (r: ClientRequest) => r.tradedItemIds.map(id => ({ id, item: st
 .sr-addendum { display: none; }
 @media print {
   @page { size: A4; margin: 16mm; }
-  html, body:has(.sr-addendum) { background: #fff !important; color: #000 !important; }
+  html, body:has(.sr-addendum) { background: #FCFBF8 !important; color: #161513 !important; }
   body:has(.sr-addendum) > :not(.sr-addendum) { display: none !important; }
-  .sr-addendum { display: block !important; color: #000; background: #fff; font: 10.5pt/1.5 "Plus Jakarta Sans", Georgia, sans-serif; overflow-wrap: anywhere; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .sr-addendum h1, .sr-addendum h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.025em; color: #000; }
+  .sr-addendum { display: block !important; color: #161513; background: #FCFBF8; font: 10.5pt/1.5 "Plus Jakarta Sans", Georgia, sans-serif; overflow-wrap: anywhere; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sr-addendum h1, .sr-addendum h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.025em; color: #161513; }
   .sr-addendum h1 { font-size: 34pt; line-height: 1.05; margin: 4pt 0 14pt; }
   .sr-addendum h2 { font-size: 20pt; line-height: 1.15; margin: 0 0 6pt; }
-  .sr-addendum h3 { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin: 10pt 0 4pt; color: #000; }
+  .sr-addendum h3 { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin: 10pt 0 4pt; color: #161513; }
   .sr-addendum .eyebrow { font: 500 8.5pt "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .09em; }
-  .sr-addendum section { border-top: 1.5pt solid #000; padding-top: 10pt; margin-top: 16pt; break-inside: avoid; }
-  .sr-addendum p, .sr-addendum li { color: #000; margin: 4pt 0; }
+  .sr-addendum section { border-top: 1.5pt solid #161513; padding-top: 10pt; margin-top: 16pt; break-inside: avoid; }
+  .sr-addendum p, .sr-addendum li { color: #161513; margin: 4pt 0; }
   .sr-addendum ul { margin: 0; padding-left: 16pt; }
-  .sr-addendum blockquote { margin: 8pt 0; padding-left: 10pt; border-left: 2pt solid #000; white-space: pre-wrap; font-style: italic; }
+  .sr-addendum blockquote { margin: 8pt 0; padding-left: 10pt; border-left: 2pt solid #C83E2B; white-space: pre-wrap; font-style: italic; }
   .sr-addendum .ref { font-family: "JetBrains Mono", monospace; font-size: 9.5pt; font-variant-numeric: tabular-nums; }
   .sr-addendum h2 .ref { font-size: 9pt; letter-spacing: 0; margin-left: 6pt; }
   .sr-addendum table { width: 100%; border-collapse: collapse; margin: 8pt 0; }
-  .sr-addendum th, .sr-addendum td { border-bottom: .5pt solid #000; padding: 4pt 0; text-align: left; font-weight: 400; }
+  .sr-addendum th, .sr-addendum td { border-bottom: .5pt solid #D6CFC1; padding: 4pt 0; text-align: left; font-weight: 400; }
   .sr-addendum td { text-align: right; }
   .sr-addendum .totals th, .sr-addendum .totals td { font-weight: 700; }
+  .sr-addendum .signed { font: italic 28pt/1.1 "Instrument Serif", Georgia, serif; margin: 0; color: #1D4E89; }
+  .sr-addendum .sealed .line { height: 0; }
   .sr-addendum .sig { display: grid; grid-template-columns: 1fr 1fr; gap: 24pt; margin-top: 40pt; }
-  .sr-addendum .line { display: block; border-bottom: 1pt solid #000; height: 28pt; }
+  .sr-addendum .line { display: block; border-bottom: 1pt solid #161513; height: 28pt; }
 }
 </style>
