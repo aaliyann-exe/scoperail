@@ -12,9 +12,9 @@ export function projectFor(id: ProjectId) {
 }
 
 const nodes: [string, string, string, string[], number][] = [
-  ['auth', 'Auth', 'login|otp|permission|access|role|password|ijazat', [], 2],
+  ['auth', 'Auth', 'login|otp|permission|access|role|password|ijazat|cnic|nadra|kyc', [], 2],
   ['db', 'DB Schema', 'ledger|schema|gps|geofence|route replay|live location|xml|tax qr|record|history|database|audit|retention', [], 3],
-  ['webhooks', 'Payment Webhooks', 'payout|payment|jazzcash|refund|settlement|cash on delivery', ['auth', 'db'], 5],
+  ['webhooks', 'Payment Webhooks', 'payout|payment|jazzcash|easypaisa|whatsapp|pos|refund|settlement|cash on delivery', ['auth', 'db'], 5],
   ['admin', 'Admin UI', 'dashboard|filter|export|report|pdf|map|toggle|screen|button|label|watermark', [], 1],
   ['rtl', 'RTL/i18n', 'urdu|rtl|translation|tarjuma|zabaan', ['admin'], 3],
   ['qa', 'QA', 'regression|testing|qa', [], 1],
@@ -29,14 +29,14 @@ const terms: Record<ProjectId, ClauseRow[]> = {
   finpay: [
     ['Hosted checkout', 'Maintain checkout labels, receipt copy and standard decline messages.', true, 'label|receipt copy|decline message|button text'],
     ['Merchant reporting', 'Provide daily dashboard totals and CSV ledger export.', true, 'daily totals|csv|dashboard totals'],
-    ['Settlement integrations', 'Split payouts, new payment rails and refund hooks require a signed change order.', false, 'split payout|jazzcash|refund|settlement'],
+    ['Settlement integrations', 'Split payouts, new payment rails and refund hooks require a signed change order.', false, 'split payout|jazzcash|easypaisa|pos|refund|settlement'],
     ['Tax documents', 'FBR QR encoding and XML tax submissions are excluded.', false, 'fbr|tax qr|xml'],
   ],
   medcare: [
     ['Visit workflow', 'Support appointment reminders, consultation labels and standard prescription PDF download.', true, 'appointment reminder|consultation label|prescription pdf'],
     ['Portal access', 'Support patient OTP login and standard clinician roles.', true, 'otp|clinician login'],
     ['Localized documents', 'RTL localization and watermarked prescriptions require separate approval.', false, 'rtl|urdu|watermark|tarjuma'],
-    ['Clinical governance', 'Delegated access and custom retention or audit exports are excluded.', false, 'delegated|retention|audit|guardian'],
+    ['Clinical governance', 'Delegated access and custom retention or audit exports are excluded.', false, 'delegated|retention|audit|guardian|cnic|nadra'],
   ],
   zayka: [
     ['Dispatch board', 'Display rider assignments, delivery labels and route filters.', true, 'route filter|delivery label|rider assignment'],

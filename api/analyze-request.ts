@@ -7,6 +7,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return res.setHeader('Allow', 'POST').status(405).json({ error: 'POST required' })
   try {
     const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid body')
     const id = data.id ?? 'preview'
     const goodwillCutoffHours = data.goodwillCutoffHours ?? defaults.goodwillCutoffHours
     const minMarginFloorPct = data.minMarginFloorPct ?? defaults.minMarginFloorPct

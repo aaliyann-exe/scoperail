@@ -12,16 +12,34 @@ function initial() {
 type Business = ReturnType<typeof initial>
 type Saved = Business & { persona: PersonaRole; selectedRequestId: string | null }
 const keys = ['scoperail:v1', 'scoperail_state_v1']
+const projectIds = ['finpay', 'medcare', 'zayka']
+const resolutions = ['open', 'absorbed', 'paid-approved', 'swapped']
+const isObj = (v: unknown): v is Record<string, any> => !!v && typeof v === 'object' && !Array.isArray(v)
+const isStr = (v: unknown) => typeof v === 'string'
+const validState = (d: any) => isObj(d) &&
+  ['requests', 'modules', 'clauses', 'backlog'].every(k => Array.isArray(d[k])) &&
+  Number.isFinite(d.goodwillCutoffHours) && d.goodwillCutoffHours >= 0.5 && d.goodwillCutoffHours <= 8 &&
+  Number.isFinite(d.minMarginFloorPct) && d.minMarginFloorPct >= 25 && d.minMarginFloorPct <= 50 &&
+  d.requests.every((r: any) => isObj(r) && isStr(r.id) && projectIds.includes(r.projectId) && isStr(r.message) && isStr(r.clientReply) &&
+    isStr(r.createdAt) && !Number.isNaN(Date.parse(r.createdAt)) && resolutions.includes(r.resolution) && Array.isArray(r.clauseIds) &&
+    Array.isArray(r.moduleIds) && Array.isArray(r.tradedItemIds) && Number.isFinite(r.hours) && Number.isFinite(r.burnPkr)) &&
+  d.modules.every((m: any) => isObj(m) && isStr(m.id) && Array.isArray(m.keywords) && Array.isArray(m.dependsOn) && Number.isFinite(m.effortHours)) &&
+  d.clauses.every((c: any) => isObj(c) && isStr(c.id) && projectIds.includes(c.projectId) && typeof c.included === 'boolean' && Array.isArray(c.keywords)) &&
+  d.backlog.every((i: any) => isObj(i) && isStr(i.id) && projectIds.includes(i.projectId) && Number.isFinite(i.hours) && ['unstarted', 'started', 'traded'].includes(i.status)) &&
+  d.requests.length > 0 && d.modules.length > 0
 function restore(): Saved | undefined {
-  try {
-    for (const key of keys) {
+  for (const key of keys) {
+    try {
       const raw = localStorage.getItem(key)
       if (!raw) continue
       const data = JSON.parse(raw)
-      if (['requests','modules','clauses','backlog'].every(k => Array.isArray(data?.[k])) &&
-        Number.isFinite(data.goodwillCutoffHours) && Number.isFinite(data.minMarginFloorPct)) return data
-    }
-  } catch { /* Storage can be unavailable in private mode. */ }
+      if (validState(data)) {
+        if (!['agency-pm', 'client'].includes(data.persona)) data.persona = 'agency-pm'
+        if (typeof data.selectedRequestId !== 'string' || !data.requests.some((r: any) => r.id === data.selectedRequestId)) data.selectedRequestId = null
+        return data
+      }
+    } catch { /* Storage can be unavailable or hold malformed JSON; fall back to seed. */ }
+  }
 }
 const snapshot = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 export const useScopeStore = defineStore('scope', () => {
@@ -184,7 +202,7 @@ export const useScopeStore = defineStore('scope', () => {
     undo, redo, setPolicy, resetDemoData, swapCandidates, analyzeAndAddRequest, updateRequestInline, approvePaidChangeOrder,
     executeZeroCostSwap, addSowClause, toggleSowClause,
     selectRequest(id: string | null) { if (id !== null) request(id); selectedRequestId.value = id },
-    setPersona(value: PersonaRole | 'agency_pm' | 'client_stakeholder') { persona.value = value === 'agency_pm' ? 'agency-pm' : value === 'client_stakeholder' ? 'client' : value },
+    setPersona(value: PersonaRole | 'agency_pm' | 'client_stakeholder') { if (!['agency-pm', 'client', 'agency_pm', 'client_stakeholder'].includes(value)) return; persona.value = value === 'agency_pm' ? 'agency-pm' : value === 'client_stakeholder' ? 'client' : value },
     exportCsv: () => exporters.exportCsv(state.value.requests),
     exportJson: () => exporters.exportJson({ goodwillCutoffHours: state.value.goodwillCutoffHours, minMarginFloorPct: state.value.minMarginFloorPct, requests: state.value.requests }),
   }

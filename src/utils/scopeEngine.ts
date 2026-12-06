@@ -14,17 +14,17 @@ const normalize = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/g
 const aliases: [RegExp, string][] = [
   [/raqam baant|paisa taqseem|payout baant/g, 'split payout'], [/na(q|k)ad wasooli/g, 'cash reconciliation'],
   [/nuskha/g, 'prescription pdf'], [/mohar/g, 'watermark'], [/hisaab|khata/g, 'ledger'],
-  [/raasta dikha|rider kahan/g, 'live location map'], [/rasai/g, 'access'],
+  [/raasta dikha|rider kahan/g, 'live location map'], [/rasai/g, 'access'], [/jazz ?cash/g, 'jazzcash'], [/easy ?paisa/g, 'easypaisa'], [/ek button/g, 'button'],
 ]
 const round = (n: number) => Math.round(n * 100) / 100
 
 export function generateDiplomaticReply(req: Pick<ClientRequest, 'id' | 'clauseIds' | 'hours' | 'burnPkr' | 'slipDays'>, tone: ReplyStyle, swaps: SwapBundleCandidate[]) {
   const citation = req.clauseIds.join(', ') || 'the signed SOW (no matching clause)'
-  const impact = req.hours + ' hours / PKR ' + req.burnPkr.toLocaleString('en-US')
+  const impact = req.hours + ' hours / PKR ' + req.burnPkr.toLocaleString('en-US') + ' (~USD ' + (Math.round(req.burnPkr / 280 * 100) / 100).toLocaleString('en-US') + ')'
   const swap = swaps[0]
   const trade = swap ? 'Rs. 0 Scope-Swap: defer ' + swap.itemIds.join(' + ') + ' (' + swap.totalHours + ' hours).' : 'A Rs. 0 Scope-Swap has no eligible backlog match at this estimate.'
   const url = '/portal/' + encodeURIComponent(req.id)
-  if (tone === 'firm' || tone === 'firm_sow') return 'Under ' + citation + ', the estimated effort is ' + impact + '. We will hold scheduling until you confirm the resolution. ' + trade + ' Record your decision at ' + url
+  if (tone === 'firm' || tone === 'firm_sow') return 'Under ' + citation + ', the estimated effort is ' + impact + ' and ' + req.slipDays + ' delivery days of slip. We will hold scheduling until you confirm the resolution. ' + trade + ' Record your decision at ' + url
   if (tone === 'neutral' || tone === 'executive_brief') return 'Decision requested — ' + citation + '. Impact: ' + impact + ', ' + req.slipDays + ' delivery days. ' + trade + ' Review options: ' + url
   return 'Thanks for sharing this. We checked ' + citation + ' and estimate ' + impact + ' for the change. ' + trade + ' Please choose the option that works for your team at ' + url
 }

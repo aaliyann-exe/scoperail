@@ -14,7 +14,8 @@ function download(text: string, filename: string, type: string) {
 export function exportCsv(requests: ClientRequest[], filename?: string) {
   const keys = ['id','projectId','channel','message','hours','burnPkr','verdict','resolution'] as const
   function escape(value: unknown) {
-    const text = String(value)
+    let text = String(value ?? '')
+    if (/^[=+\-@\t\r]/.test(text) && !/^-?\d+(\.\d+)?$/.test(text)) text = "'" + text
     return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text
   }
   const content = [keys.join(','), ...requests.map(req => keys.map(key => escape(req[key])).join(','))].join('\r\n')

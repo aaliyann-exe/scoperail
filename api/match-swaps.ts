@@ -8,8 +8,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return res.setHeader('Allow', 'POST').status(405).json({ error: 'POST required' })
   try {
     const data = typeof req.body === 'string' ? JSON.parse(req.body) : req.body
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid body')
     projectFor(data.projectId)
-    if (!Number.isFinite(data.hours) || data.hours <= 0) throw new Error('Invalid hours')
+    if (typeof data.hours !== 'number' || !Number.isFinite(data.hours) || data.hours <= 0 || data.hours > 1000) throw new Error('Invalid hours')
     const backlog = availableBacklog(data.unavailableItemIds)
     const candidates = matchSwaps(data, backlog)
     const explanation = candidates.length ? await enrich('Describe the proposed backlog deferral for a client.', {
