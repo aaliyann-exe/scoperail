@@ -115,10 +115,8 @@ function demo(persona: PersonaRole) { role.value = persona; fill(); go(DEMO.emai
 
 <style scoped>
 .paper {
-  --bg-canvas: #F4F1EA; --bg-card-subtle: #FCFBF8; --bg-well: #ECE7DC; --text-primary: #161513; --text-secondary: #4E4A43;
-  --text-muted: #756E63; --border-hairline: #D6CFC1; --border-focus: #1D4E89; --accent: #C83E2B; --success: #1B6B4A;
   --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", Consolas, monospace;
-  color-scheme: light; background: var(--bg-canvas); color: var(--text-primary); min-height: 100%;
+  color-scheme: dark; background: var(--bg-canvas); color: var(--text-primary); min-height: 100%;
   font: 14px/1.55 "Plus Jakarta Sans", sans-serif;
 }
 .paper * { box-sizing: border-box; }
@@ -127,7 +125,7 @@ function demo(persona: PersonaRole) { role.value = persona; fill(); go(DEMO.emai
 .broadsheet { padding: clamp(24px, 5vw, 72px); display: grid; align-content: start; gap: 28px; border-right: 1px solid var(--border-hairline); min-width: 0; }
 .mast { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-block: 2px solid var(--text-primary); padding: 8px 0; font: 500 11px/1 var(--mono); letter-spacing: .14em; }
 h1 { margin: 0; font: 400 clamp(40px, 5.6vw, 84px)/1 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
-h1 em { color: var(--accent); font-style: italic; }
+h1 em { color: #F5F5F7; font-style: italic; border-bottom: 1px solid var(--border-strong); padding-bottom: 2px; }
 .dek { margin: 0; max-width: 56ch; color: var(--text-secondary); font-size: 16px; text-wrap: pretty; }
 .proof { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--text-primary); }
 .proof > div { padding: 14px 16px 14px 0; display: grid; align-content: start; gap: 4px; min-width: 0; }
@@ -156,11 +154,11 @@ legend { padding: 0 0 6px; font: 500 11px var(--mono); letter-spacing: .1em; tex
 .personas input { accent-color: var(--accent); }
 .field { display: grid; gap: 4px; font-weight: 600; font-size: 13px; }
 input[type=email], input[type=password] { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-hairline); border-radius: 2px; background: var(--bg-canvas); color: var(--text-primary); font: 400 15px var(--mono); }
-input[aria-invalid=true] { border-color: var(--accent); }
-.err { min-height: 18px; color: var(--accent); font: 500 12px var(--mono); }
+input[aria-invalid=true] { border-color: var(--danger); }
+.err { min-height: 18px; color: var(--danger); font: 500 12px var(--mono); }
 .link { justify-self: start; border: 0; background: none; color: var(--border-focus); font: 500 12px var(--mono); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; margin-top: -8px; }
-.cta { min-height: 48px; border: 0; border-radius: 2px; background: var(--text-primary); color: var(--bg-canvas); font: 700 14px "Plus Jakarta Sans", sans-serif; letter-spacing: .02em; cursor: pointer; transition: transform .12s ease-out, background-color .15s; }
-.cta:hover { background: var(--accent); }
+.cta { min-height: 48px; border: 0; border-radius: 2px; background: #F5F5F7; color: #0D0D0F; border: 1px solid #F5F5F7; font: 700 14px "Plus Jakarta Sans", sans-serif; letter-spacing: .02em; cursor: pointer; transition: transform .12s ease-out, background-color .15s; }
+.cta:hover { background: #FFFFFF; }
 .cta:active, .demos button:active { transform: scale(.97); }
 .or { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font: 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
 .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--border-hairline); }

@@ -170,10 +170,8 @@ function setHours(m: ModuleNode, event: Event) {
 
 <style scoped>
 .paper {
-  --bg-canvas: #F4F1EA; --bg-card-subtle: #FCFBF8; --bg-well: #ECE7DC; --text-primary: #161513; --text-secondary: #4E4A43;
-  --text-muted: #756E63; --border-hairline: #D6CFC1; --border-focus: #1D4E89; --accent: #C83E2B; --success: #1B6B4A;
   --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", Consolas, monospace;
-  color-scheme: light; background: var(--bg-canvas); color: var(--text-primary); min-height: 100%;
+  color-scheme: dark; background: var(--bg-canvas); color: var(--text-primary); min-height: 100%;
   font: 14px/1.55 "Plus Jakarta Sans", sans-serif; display: grid; align-content: start; gap: 16px;
   padding: clamp(16px, 3vw, 40px); max-width: 1120px; margin-inline: auto; min-width: 0;
 }
@@ -198,7 +196,7 @@ button:active:not(:disabled) { transform: scale(.97); }
 button:disabled { opacity: .4; cursor: not-allowed; }
 button:hover:not(:disabled) { background: var(--bg-well); }
 button.primary { background: var(--text-primary); color: var(--bg-canvas); }
-button.primary:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); }
+button.primary:hover:not(:disabled) { background: #FFFFFF; border-color: #FFFFFF; }
 .filters { gap: 4px; }
 .filters button { border-color: var(--border-hairline); }
 .filters [aria-pressed=true], .idbtn[aria-pressed=true] { background: var(--text-primary); color: var(--bg-canvas); border-color: var(--text-primary); }
@@ -211,9 +209,9 @@ tr.sel td { background: var(--bg-well); }
 .idbtn { min-height: 32px; padding: 3px 8px; border-color: var(--border-hairline); font-size: 12px; white-space: nowrap; }
 .stampbtn { min-height: 36px; padding: 4px 10px; border-width: 2px; font: 700 11px var(--mono); letter-spacing: .1em; white-space: nowrap; transform: rotate(-2deg); }
 .stampbtn.in { color: var(--success); border-color: var(--success); }
-.stampbtn.out { color: var(--accent); border-color: var(--accent); }
+.stampbtn.out { color: var(--danger); border-color: var(--danger); }
 .stampbtn:active:not(:disabled) { transform: rotate(-2deg) scale(.96); }
-.field-error { min-height: 18px; color: var(--accent); font: 500 12px var(--mono); }
+.field-error { min-height: 18px; color: var(--danger); font: 500 12px var(--mono); }
 .note { color: var(--text-secondary); font-size: 12px; }
 .ripple { list-style: none; margin: 0; padding: 0; display: grid; }
 .ripple li { padding: 8px 0; border-bottom: 1px solid var(--border-hairline); }

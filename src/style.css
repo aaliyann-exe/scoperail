@@ -26,7 +26,7 @@ button:disabled{opacity:.4;cursor:default}
 .bar-actions{margin-left:auto;gap:6px}
 .bar-actions button,.bar-actions summary,.sr-modal button,.section-label button,.filters button{justify-content:center;gap:6px;border:1px solid var(--border-hairline);border-radius:2px;padding:5px 8px;color:var(--text-secondary);background:var(--bg-card-subtle);font-size:.78rem;min-height:28px;box-shadow:var(--shadow-paper)}
 .bar-actions svg,.instrument nav svg,.section-label svg,.filters svg,.sort svg,.rail-status svg{width:14px;height:14px;flex:none}
-.bar-actions button.primary,.sr-modal button.primary{background:var(--text-primary);border-color:var(--border-strong);color:var(--bg-card-subtle);font-weight:700}
+.bar-actions button.primary,.sr-modal button.primary{background:#F5F5F7;border:1px solid #F5F5F7;color:#0D0D0F;font-weight:700}
 .bar-actions button.accent-btn,.sr-modal button.accent-btn,.accent-btn{background:var(--accent);border:1px solid var(--border-strong);color:var(--accent-ink);font-weight:700}
 .export-menu{position:relative}
 .export-menu summary{list-style:none}
@@ -154,7 +154,7 @@ select option{background:var(--bg-card-subtle);color:var(--text-primary)}
 .empty,.inline-notice{padding:20px 16px;color:var(--text-muted);font-size:.85rem}
 .inline-notice{padding:6px 14px;color:var(--warning)}
 .sr-modal{position:fixed;inset:0;margin:auto;width:min(540px,calc(100% - 24px));max-height:85dvh;background:var(--bg-card-subtle);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:4px;box-shadow:0 22px 60px rgba(22,21,19,.28);overscroll-behavior:contain}
-.sr-modal::backdrop{background:rgba(22,21,19,.45)}
+.sr-modal::backdrop{background:rgba(0,0,0,.65)}
 .command-search{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid var(--border-hairline)}
 .command-search input{flex:1;min-width:0;outline:none}
 .cmd-list{max-height:52dvh;padding:5px}
@@ -226,7 +226,7 @@ select option{background:var(--bg-card-subtle);color:var(--text-primary)}
 .hero-metric:first-child{border-left:0}
 .hero-metric span,.hero-metric small{font-size:.6875rem;color:var(--text-muted);font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .hero-metric strong{font-size:clamp(1.15rem,1.7vw,1.6rem);font-weight:500;letter-spacing:-.03em;line-height:1.2;color:var(--text-primary)}
-.hero-metric-primary strong{font-family:var(--serif);font-size:clamp(1.9rem,3vw,2.75rem);font-weight:400;letter-spacing:-.02em;line-height:1.05;color:var(--accent)}
+.hero-metric-primary strong{font-family:var(--serif);font-size:clamp(1.9rem,3vw,2.75rem);font-weight:400;letter-spacing:-.02em;line-height:1.05;color:var(--text-primary)}
 .hero-metric-primary{background:var(--bg-canvas)}
 .verdict-bar{display:flex;height:10px;border:1px solid var(--border-strong);border-radius:2px;overflow:hidden;background:var(--heat-empty)}
 .verdict-seg{min-width:2px;height:100%;font-size:.6875rem;background:var(--text-muted)}

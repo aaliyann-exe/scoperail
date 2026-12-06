@@ -106,7 +106,7 @@ function decide(row:{id:string},e:Event){
 .hero-ribbon .ok{color:var(--success)}.hero-ribbon .bad{color:var(--danger)}.hero-ribbon .warn{color:var(--warning)}
 .verdict-bar{display:flex;height:12px;gap:2px;background:var(--bg-well);margin:6px 0 4px}
 .verdict-bar i{min-width:3px;transition:flex-grow .3s cubic-bezier(.2,0,0,1)}
-.verdict-bar .absorb,.sw.absorb{background:var(--info)}.verdict-bar .swap,.sw.swap{background:var(--success)}.verdict-bar .paid,.sw.paid{background:var(--accent)}
+.verdict-bar .absorb,.sw.absorb{background:var(--info)}.verdict-bar .swap,.sw.swap{background:var(--success)}.verdict-bar .paid,.sw.paid{background:var(--danger)}
 .sw{display:inline-block;width:8px;height:8px;margin:0 4px 0 6px}
 .desk .ledger th{background:var(--bg-canvas)}
 .desk .ledger tr.selected{background:var(--bg-well);box-shadow:inset 3px 0 0 var(--accent)}

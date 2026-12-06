@@ -143,7 +143,7 @@ watch(()=>route.name, name=>{document.title=({desk:'Firewall desk',sow:'SOW Matr
 .mast-actions summary::-webkit-details-marker{display:none}
 .mast-actions button:active:not(:disabled){transform:scale(.97)}
 .mast-actions button:disabled{opacity:.4;cursor:default}
-.mast-actions .accent-btn{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.mast-actions .accent-btn{background:var(--accent);border:1px solid #F5F5F7;color:#0D0D0F;font-weight:600}
 .mast-actions .icon-btn{padding:0 8px}
 .mast-actions .avatar{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--text-primary);color:var(--bg-canvas);font:600 .65rem var(--mono)}
 .mast-actions kbd{font-size:.72rem}
@@ -151,7 +151,7 @@ watch(()=>route.name, name=>{document.title=({desk:'Firewall desk',sow:'SOW Matr
 .masthead .export-menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:210px;display:grid;background:var(--bg-card-subtle);border:1px solid var(--text-primary);box-shadow:3px 3px 0 var(--text-primary)}
 .masthead .export-menu>div button{height:34px;border:0;border-radius:0;justify-content:flex-start;background:transparent}
 .masthead .export-menu .danger-item{color:var(--danger);border-top:1px solid var(--border-hairline)}
-@media(hover:hover){.mast-actions button:hover:not(:disabled),.mast-actions summary:hover{background:var(--bg-well)}.mast-actions .accent-btn:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 88%,#000)}.masthead .segmented button:hover:not([aria-pressed=true]){background:var(--bg-well)}}
+@media(hover:hover){.mast-actions button:hover:not(:disabled),.mast-actions summary:hover{background:var(--bg-well)}.mast-actions .accent-btn:hover:not(:disabled){background:#fff}.masthead .segmented button:hover:not([aria-pressed=true]){background:var(--bg-well)}}
 @media(max-width:1180px){.mast-actions .persona{display:none}.masthead nav{gap:12px}}
 @media(max-width:900px){.masthead{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px 14px}.masthead nav{order:4;width:100%;min-height:30px}.mast-actions{flex-wrap:wrap}.wordmark-text{display:none}}
 @media print{.masthead{display:none!important}}
