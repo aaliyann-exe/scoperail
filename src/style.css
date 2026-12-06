@@ -205,3 +205,15 @@ select option{background:var(--bg-well);color:var(--text-primary)}
 @media(max-width:760px){.rail-status{height:auto}}
 @media(max-width:590px){.ledger .pill{font-size:.6rem}.sr-modal{max-height:92dvh}.cmd-list small{width:48px}}
 @media(prefers-reduced-motion:no-preference){.bar-actions button,.projects button,.tone-tabs button,.pill{transition:background-color .15s ease-out,color .15s ease-out}}
+
+.handle{cursor:ew-resize;touch-action:none;color:var(--warning)}
+.handle[aria-orientation=vertical]{cursor:ns-resize}
+.handle rect{fill:var(--warning);stroke:var(--bg-canvas);stroke-width:1}
+.handle:focus-visible{outline:none}
+.handle:focus-visible rect{stroke:var(--border-focus);stroke-width:1.6}
+.scatter .floor-label{fill:var(--warning);font-size:6.5px}
+.scatter svg{touch-action:none}
+.floor{stroke-dasharray:3 3}
+.tone-field{display:grid;gap:6px;font-size:.76rem}
+.tone-field small{color:var(--text-muted)}
+@media(max-width:590px){.form-pair{grid-template-columns:1fr}.ledger-scroll{overflow-x:auto}}

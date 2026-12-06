@@ -83,7 +83,7 @@ const commands = computed(() => [
   ...Object.entries(projectNames).map(([key,label])=>({id:'project-'+key,group:'Project',label,run:()=>switchProject(key as ProjectFilter)})),
   ...store.requests.map(r=>({id:r.id,group:projects[r.projectId],label:r.id+' · '+r.message,run:()=>jump(r.id)})),
 ])
-function typing(t: EventTarget | null) {return t instanceof HTMLElement && !!t.closest('input, textarea, select, [contenteditable="true"]')}
+function typing(t: EventTarget | null) {return t instanceof HTMLElement && !!t.closest('input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, select, [contenteditable="true"]')}
 function keyboard(e: KeyboardEvent) {
   if (!(e.metaKey || e.ctrlKey) || e.altKey) return
   const key = e.key.toLowerCase()
