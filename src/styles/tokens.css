@@ -1,1 +1,21 @@
-
+:root {
+  color-scheme: dark;
+  --bg-sidebar: #171717;
+  --bg-canvas: #090a0c;
+  --bg-card-subtle: #111316;
+  --bg-well: #131518;
+  --bg-elevated: #2c2e31;
+  --text-primary: #e5e5e5;
+  --text-secondary: #c0c5cb;
+  --text-muted: #959da7;
+  --border-hairline: rgba(255,255,255,.09);
+  --border-subtle: rgba(255,255,255,.065);
+  --border-focus: #96b2d7;
+  --success: #5ee9b5;
+  --warning: #f2a33c;
+  --danger: #ff6568;
+  --info: #76a8ff;
+  --heat-medium: #059669;
+  --heat-high: #10b981;
+  --mono: "JetBrains Mono", Consolas, monospace;
+}
