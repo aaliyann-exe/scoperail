@@ -11,6 +11,7 @@ const props=defineProps<{project:ProjectFilter}>()
 const store=useScopeStore()
 const query=ref(''), status=ref(''), channel=ref(''), date=ref(''), sort=ref('Newest')
 const notice=ref('')
+const scoped=computed(()=>store.requests.filter(r=>props.project==='all'||r.projectId===props.project))
 const open=computed(()=>scoped.value.filter(r=>r.resolution==='open'))
 const rescued=computed(()=>scoped.value.filter(r=>['swapped','paid-approved'].includes(r.resolution)))
 const rescuedPkr=computed(()=>rescued.value.reduce((s,r)=>s+r.burnPkr,0))
@@ -28,7 +29,6 @@ const mix=computed(()=>{
   const c=(v:string)=>scoped.value.filter(r=>r.verdict===v).length
   return [{k:'absorb',label:'Courtesy',n:c('courtesy-absorb')},{k:'swap',label:'Swap',n:c('zero-cost-swap')},{k:'paid',label:'Paid CO',n:c('paid-change-order')}].map(x=>({...x,pct:Math.round(100*x.n/n)}))
 })
-const scoped=computed(()=>store.requests.filter(r=>props.project==='all'||r.projectId===props.project))
 const visible=computed(()=>{
   const text=query.value.trim().toLowerCase()
   const list=scoped.value.filter(r=>(!channel.value || r.channel===channel.value) && (!status.value || statusOf(r,store.minMarginFloorPct)===status.value)
