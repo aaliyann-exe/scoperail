@@ -82,7 +82,7 @@ function demo(persona: PersonaRole) { role.value = persona; fill(); go(DEMO.emai
   <div ref="root" class="paper login">
     <div class="parallax" aria-hidden="true"><i class="grid-dots"></i><i class="glow"></i></div>
     <section class="broadsheet" aria-labelledby="pitch">
-      <header class="mast sr-r" style="--i:0"><span>SCOPERAIL</span><span>AGENCY MARGIN FIREWALL</span><span>EST. 2026</span></header>
+      <header class="mast sr-r" style="--i:0"><span class="mast-brand"><img class="mast-logo" src="/favicon.svg" alt="" width="20" height="20" aria-hidden="true" />SCOPERAIL</span><span>AGENCY MARGIN FIREWALL</span><span>EST. 2026</span></header>
       <h1 id="pitch" class="sr-r" style="--i:1">Stop donating 18% of every sprint to <em>“ek chota sa change.”</em></h1>
       <p class="dek sr-r" style="--i:2">ScopeRail reads every WhatsApp ask against the signed SOW, prices the damage in hours and rupees, and hands the client a one-click paid order or a zero-cost swap.</p>
 
@@ -146,6 +146,8 @@ function demo(persona: PersonaRole) { role.value = persona; fill(); go(DEMO.emai
 @keyframes srReveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) { .sr-r { animation: srReveal 400ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i) * 60ms); } }
 .broadsheet { padding: clamp(28px, 5vw, 80px); display: grid; align-content: start; gap: 32px; border-right: 1px solid var(--border-hairline); min-width: 0; }
+.mast-brand { display: inline-flex; align-items: center; gap: 8px; }
+.mast-logo { display: block; width: 20px; height: 20px; border-radius: 5px; flex-shrink: 0; }
 .mast { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-block: 2px solid var(--text-primary); padding: 8px 0; font: 500 11px/1 var(--mono); letter-spacing: .14em; }
 h1 { margin: 0; font: 700 clamp(40px, 5.6vw, 84px)/1 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
 h1 em { position: relative; color: #F5F5F7; font-style: normal; padding-bottom: 2px; }

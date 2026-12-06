@@ -110,7 +110,7 @@ watch(()=>route.name, name=>{document.title=({desk:'Firewall desk',sow:'SOW Matr
 <template>
   <div class="workspace">
     <header v-if="route.name!=='login'" class="masthead">
-      <RouterLink class="seal-link" to="/" aria-label="ScopeRail desk"><span class="seal" aria-hidden="true">S</span><span class="wordmark-text">ScopeRail</span></RouterLink>
+      <RouterLink class="seal-link" to="/" aria-label="ScopeRail desk"><img class="seal-logo" src="/favicon.svg" alt="" width="30" height="30" aria-hidden="true" /><span class="wordmark-text">ScopeRail</span></RouterLink>
       <div class="projects segmented" role="group" aria-label="Project filter"><button v-for="(label,key) in projectNames" :key="key" :aria-pressed="project===key" @click="switchProject(key)">{{ label }}</button></div>
       <nav aria-label="Workspace routes"><RouterLink to="/">Firewall Desk</RouterLink><RouterLink to="/sow">SOW Matrix</RouterLink><RouterLink v-if="portalId" :to="{name:'portal',params:{id:portalId},query:projectQuery}" :class="{current:route.name==='portal'}">Client Portal</RouterLink></nav>
       <div class="mast-actions"><button class="primary accent-btn" @click="modal='ask'"><Plus :size="14"/>Analyze Ask</button><button class="kbd-btn" aria-label="Open command palette" title="Command palette" @click="modal='search'"><kbd>⌘K</kbd></button><button class="icon-btn" :disabled="!store.canUndo" aria-label="Undo last change (Cmd+Z)" title="Undo (⌘Z)" @click="store.undo()"><Undo2 :size="14"/></button><button class="icon-btn" :disabled="!store.canRedo" aria-label="Redo last change (Cmd+Shift+Z)" title="Redo (⇧⌘Z)" @click="store.redo()"><Redo2 :size="14"/></button>
@@ -127,7 +127,7 @@ watch(()=>route.name, name=>{document.title=({desk:'Firewall desk',sow:'SOW Matr
 <style>
 .masthead{display:flex;align-items:center;gap:clamp(10px,1.6vw,26px);height:56px;padding:0 18px;background:var(--bg-canvas);border-bottom:2px solid var(--text-primary);white-space:nowrap}
 .seal-link{display:flex;align-items:center;gap:9px;color:var(--text-primary);text-decoration:none}
-.seal{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--bg-canvas);font:700 1.2rem/1 var(--serif);box-shadow:0 0 0 2px var(--bg-canvas),0 0 0 3px var(--text-primary)}
+.seal-logo{display:block;width:30px;height:30px;border-radius:7px;flex-shrink:0}
 .wordmark-text{font:700 1.5rem/1 var(--serif);letter-spacing:-.01em}
 .masthead .segmented{display:flex;border:1px solid var(--text-primary);border-radius:2px;overflow:hidden}
 .masthead .segmented button{padding:5px 11px;font:500 .72rem var(--mono);color:var(--text-secondary);background:transparent;border:0;cursor:pointer;}
