@@ -4,7 +4,7 @@ import { createSeedData } from '../data/seedData.js'
 import { analyzeRequest, openWorkflow } from '../utils/scopeEngine.js'
 import { matchSwaps } from '../utils/swapMatcher.js'
 import * as exporters from '../utils/exporters.js'
-import type { AnalyzeRequestInput, HeatmapDay, LedgerRequest, PersonaRole, SowClause } from '../types/scope.js'
+import type { AnalyzeRequestInput, ClientRequest, HeatmapDay, LedgerRequest, PersonaRole, SowClause } from '../types/scope.js'
 
 function initial() {
   return { ...createSeedData(), goodwillCutoffHours: 2, minMarginFloorPct: 35 }
@@ -41,6 +41,18 @@ function restore(): Saved | undefined {
     } catch { /* Storage can be unavailable or hold malformed JSON; fall back to seed. */ }
   }
 }
+const AUTH_KEY = 'scoperail_auth_v1'
+const DEFAULT_EMAIL = 'aaliyan@kinetix.pk'
+function restoreAuth(): { isAuthenticated: boolean; userEmail: string } {
+  try {
+    const raw = localStorage.getItem(AUTH_KEY)
+    if (raw) {
+      const a = JSON.parse(raw)
+      if (isObj(a) && a.isAuthenticated === true) return { isAuthenticated: true, userEmail: isStr(a.userEmail) && a.userEmail ? a.userEmail : DEFAULT_EMAIL }
+    }
+  } catch { /* Ignore unavailable or malformed auth storage. */ }
+  return { isAuthenticated: false, userEmail: DEFAULT_EMAIL }
+}
 const snapshot = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 export const useScopeStore = defineStore('scope', () => {
   const saved = restore()
@@ -48,6 +60,9 @@ export const useScopeStore = defineStore('scope', () => {
   if (saved) for (const key of Object.keys(state.value) as (keyof Business)[]) Object.assign(state.value, { [key]: saved[key] })
   const persona = ref<PersonaRole>(saved?.persona ?? 'agency-pm')
   const selectedRequestId = ref<string | null>(saved?.selectedRequestId ?? null)
+  const auth = restoreAuth()
+  const isAuthenticated = ref(auth.isAuthenticated)
+  const userEmail = ref(auth.userEmail)
   const past = ref<Business[]>([])
   const future = ref<Business[]>([])
   let revision = 0
@@ -171,6 +186,22 @@ export const useScopeStore = defineStore('scope', () => {
     past.value = []; future.value = []; persona.value = 'agency-pm'; selectedRequestId.value = null
     replace(initial())
   }
+  function signIn(email: string, role: PersonaRole) {
+    isAuthenticated.value = true
+    userEmail.value = email.trim() || DEFAULT_EMAIL
+    persona.value = role
+    try { localStorage.setItem(AUTH_KEY, JSON.stringify({ isAuthenticated: true, userEmail: userEmail.value, persona: role })) } catch { /* Session still usable. */ }
+  }
+  function signOut() {
+    isAuthenticated.value = false
+    try { localStorage.removeItem(AUTH_KEY) } catch { /* Session still usable. */ }
+  }
+  function hydrateSharedRequest(req: ClientRequest) {
+    if (!state.value.requests.some(r => r.id === req.id)) {
+      state.value.requests.unshift({ workflowStatus: 'in_review', blastRadiusScore: 0, marginErosionPct: 0, ...req } as LedgerRequest)
+    }
+    selectedRequestId.value = req.id
+  }
   function shortcut(event: KeyboardEvent) {
     const target = event.target
     if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'z' || event.altKey || event.defaultPrevented ||
@@ -195,6 +226,7 @@ export const useScopeStore = defineStore('scope', () => {
     modules: computed(() => state.value.modules), backlog: computed(() => state.value.backlog),
     goodwillCutoffHours: computed({ get: () => state.value.goodwillCutoffHours, set: h => setPolicy(h, state.value.minMarginFloorPct) }),
     minMarginFloorPct: computed({ get: () => state.value.minMarginFloorPct, set: f => setPolicy(state.value.goodwillCutoffHours, f) }),
+    isAuthenticated, userEmail, signIn, signOut, hydrateSharedRequest,
     persona, selectedRequestId, selectedRequest: computed(() => state.value.requests.find(r => r.id === selectedRequestId.value) ?? null),
     heatmap: computed(() => buildHeatmap(state.value.requests, todayUtc.value)),
     rescuedBurnPkr: computed(() => state.value.requests.reduce((sum,r) => sum + (['swapped','paid-approved'].includes(r.resolution) ? r.burnPkr : 0), 0)),
