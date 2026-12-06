@@ -179,6 +179,7 @@ select option{background:var(--bg-card-subtle);color:var(--text-primary)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important}.sr-view-enter-active,.sr-view-leave-active{transition:none!important}}
 .sr-view-enter-active,.sr-view-leave-active{transition:opacity 180ms ease,transform 180ms cubic-bezier(0.16,1,0.3,1)}
 .sr-view-enter-from,.sr-view-leave-to{opacity:0;transform:translateY(6px)}
+.sr-view-leave-active{display:none}
 @keyframes srPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
 @media(prefers-reduced-motion:no-preference){.live-dot{animation:srPulse 2s ease-in-out infinite}}
 @media print{body{background:#fff}.instrument,.rail-status,.sr-modal{display:none!important}.workspace,.workspace main{display:block}}
