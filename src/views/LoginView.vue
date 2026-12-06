@@ -15,9 +15,9 @@ const waiting = computed(() => openRequests(store.requests, project.value).lengt
 function signIn() {
   const request = openRequests(store.requests, project.value)[0]
   store.setPersona(role.value)
-  store.selectRequest(request?.id ?? null)
+  store.selectRequest(request?.id ?? store.requests.find(r => r.projectId === project.value)?.id ?? null)
   if (role.value === 'agency-pm') router.push({ path: '/', query: { project: project.value } })
-  else router.push({ path: '/portal/' + encodeURIComponent(request?.id ?? 'latest'), query: { project: project.value } })
+  else router.push({ path: '/portal/' + encodeURIComponent(request?.id ?? store.requests.find(r => r.projectId === project.value)?.id ?? 'latest'), query: { project: project.value } })
 }
 </script>
 

@@ -61,6 +61,9 @@ const errors = computed(() => {
   return out
 })
 function resetForm() { adding.value = false; submitted.value = false; title.value = ''; terms.value = ''; included.value = true }
+watch(() => route.query.project, value => {
+  if (typeof value === 'string' && Object.hasOwn(projects, value) && value !== project.value) project.value = value as ProjectId
+}, { immediate: true })
 watch(project, () => { resetForm(); search.value = ''; filter.value = 'All'; feedback.value = ''; inspected.value = '' })
 function add() {
   submitted.value = true
