@@ -97,7 +97,7 @@ circle.sel{stroke:var(--text-primary);stroke-width:1.6}
 .handle:active .grip{stroke:var(--border-focus)}
 .handle:focus-visible .grip{stroke:var(--border-focus);stroke-width:2.4}
 .sliders input{accent-color:var(--border-focus)}
-.forecast strong{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,2.8vw,2.6rem);letter-spacing:-.02em;color:var(--success)}
+.forecast strong{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,2.8vw,2.6rem);letter-spacing:-.02em;color:var(--success)}
 .forecast strong em{font-family:var(--mono);font-size:.4em;font-style:normal;letter-spacing:.06em;color:var(--text-muted)}
 .tally{font-size:.68rem;color:var(--text-secondary);margin:0}
 .scatter small,.forecast small{font-size:.7rem}

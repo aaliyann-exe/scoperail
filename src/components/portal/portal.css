@@ -16,10 +16,10 @@
 }
 .sr-work * { box-sizing: border-box; }
 .sr-work :is(h1,h2,h3,p,blockquote,fieldset) { margin: 0; }
-.sr-work h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem,4vw,2.75rem); line-height: 1.1; letter-spacing: -.02em; }
+.sr-work h1 { font-family: var(--serif); font-weight:700; font-size: clamp(1.9rem,4vw,2.75rem); line-height: 1.1; letter-spacing: -.02em; }
 .sr-work h2 { font-size: 18px; letter-spacing: -.015em; }
 .sr-work h3 { font-size: 15px; font-weight: 600; }
-.sr-work .formal { font: 400 clamp(36px,5vw,58px)/1.05 var(--serif); letter-spacing: -.02em; }
+.sr-work .formal { font: 400 clamp(36px,5vw,58px)/1.05 var(--signature); letter-spacing: -.02em; }
 .sr-work :is(.muted,p,legend) { color: var(--soft); }
 .sr-work .mono,.sr-work .kicker { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .sr-work .kicker { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .09em; }

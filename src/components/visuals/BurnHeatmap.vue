@@ -47,7 +47,7 @@ const weekday = (date:string)=>new Date(date).toLocaleDateString('en-GB',{weekda
 .calendar{grid-template-columns:14px 1fr}
 .weekdays{font-size:10px;color:var(--text-muted);font-family:var(--mono)}
 .date-range{font-size:.68rem}
-.heat-total strong{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,2.8vw,2.6rem);letter-spacing:-.02em;color:var(--danger)}
+.heat-total strong{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,2.8vw,2.6rem);letter-spacing:-.02em;color:var(--danger)}
 .heat-total strong em{font-family:var(--mono);font-size:.4em;letter-spacing:.06em}
 .heat-footer{font-size:.7rem}
 .heat-key i{width:11px;min-height:11px}

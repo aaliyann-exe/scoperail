@@ -23,7 +23,8 @@
   --heat-medium: #5C5C68;
   --heat-high: #D4D4DC;
   --shadow-paper: 0 1px 2px rgba(0,0,0,0.35);
-  --serif: "Instrument Serif", Georgia, serif;
+  --serif: "Plus Jakarta Sans", system-ui, sans-serif;
+  --signature: "Instrument Serif", Georgia, serif;
   --sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --mono: "JetBrains Mono", Consolas, monospace;
 }

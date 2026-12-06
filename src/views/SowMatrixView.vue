@@ -84,21 +84,20 @@ function toggle(id: string) {
     feedback.value = clauseLabel(id) + ' is now ' + (now?.included ? 'IN SCOPE' : 'OUT OF SCOPE') + '. Open requests were re-analysed.'
   } catch (e) { feedback.value = e instanceof Error ? e.message : 'Could not update clause.' }
 }
-/** Inline effort edit: uses a store action when available, else updates the shared module record in place. */
 function setHours(m: ModuleNode, event: Event) {
   const input = event.target as HTMLInputElement
   const value = Number(input.value)
-  if (!input.value.trim() || !Number.isFinite(value) || value < 0.5 || value > 400) {
-    hoursError.value = 'Effort must be between 0.5 and 400 hours.'
+  if (!input.value.trim() || !Number.isFinite(value) || value < 1 || value > 200) {
+    hoursError.value = 'Effort must be between 1 and 200 hours.'
     input.value = String(m.effortHours)
     return
   }
   hoursError.value = ''
-  if (value === m.effortHours) return
-  const s = store as any
-  if (typeof s.setModuleEffort === 'function') s.setModuleEffort(m.id, value)
-  else { const live = store.modules.find(x => x.id === m.id); if (live) live.effortHours = value }
-  feedback.value = m.name + ' effort set to ' + value + ' h. Ripple totals updated.'
+  const nextHours = Math.round(value)
+  input.value = String(nextHours)
+  if (nextHours === m.effortHours) return
+  store.setModuleEffort(m.id, nextHours)
+  feedback.value = m.name + ' effort set to ' + nextHours + ' h. Open requests were re-analysed.'
 }
 </script>
 
@@ -148,7 +147,7 @@ function setHours(m: ModuleNode, event: Event) {
         <ul class="ripple">
           <li v-for="r in ripple" :key="r.m.id" class="row spread"><span>{{ r.m.name }} <span class="muted">· {{ r.via }}</span></span>
             <label class="hours mono"><span class="sr">Effort hours for {{ r.m.name }}</span>
-              <input type="number" min="0.5" max="400" step="0.5" :value="r.m.effortHours" @change="setHours(r.m, $event)"> h</label></li>
+              <input type="number" min="1" max="200" step="1" :value="r.m.effortHours" @change="setHours(r.m, $event)"> h</label></li>
         </ul>
         <p v-if="hoursError" class="field-error" role="alert">{{ hoursError }}</p>
         <p v-if="!ripple.length">No module keywords overlap this clause, so changing it affects no module.</p>
@@ -170,7 +169,7 @@ function setHours(m: ModuleNode, event: Event) {
 
 <style scoped>
 .paper {
-  --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", Consolas, monospace;
+  --mono: "JetBrains Mono", Consolas, monospace;
   color-scheme: dark; background: var(--bg-canvas); color: var(--text-primary); min-height: 100%;
   font: 14px/1.55 "Plus Jakarta Sans", sans-serif; display: grid; align-content: start; gap: 16px;
   padding: clamp(16px, 3vw, 40px); max-width: 1120px; margin-inline: auto; min-width: 0;
@@ -186,17 +185,18 @@ function setHours(m: ModuleNode, event: Event) {
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .muted { color: var(--text-muted); }
 .eyebrow { font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
-h1 { font: 400 clamp(40px, 6vw, 72px)/1 var(--serif); letter-spacing: -.03em; }
-h1 em { font-style: italic; color: var(--accent); }
-h2 { font: 400 clamp(26px, 3vw, 32px)/1.1 var(--serif); }
+h1 { font: 700 clamp(40px, 6vw, 72px)/1 var(--serif); letter-spacing: -.03em; }
+h1 em { font-style: normal; color: var(--accent); }
+h2 { font: 700 clamp(26px, 3vw, 32px)/1.1 var(--serif); }
 select, input:not([type=checkbox]), textarea { min-height: 40px; padding: 7px 12px; border: 1px solid var(--border-hairline); border-radius: 2px; background: var(--bg-canvas); color: var(--text-primary); font: 14px "Plus Jakarta Sans", sans-serif; max-width: 100%; }
 textarea { width: 100%; resize: vertical; }
-button { min-height: 40px; padding: 7px 14px; border: 1px solid var(--text-primary); border-radius: 2px; background: transparent; color: var(--text-primary); font: 600 13px "Plus Jakarta Sans", sans-serif; cursor: pointer; transition: transform .12s ease-out, background-color .15s, color .15s; }
-button:active:not(:disabled) { transform: scale(.97); }
+button { min-height: 40px; padding: 7px 14px; border: 1px solid var(--text-primary); border-radius: 2px; background: transparent; color: var(--text-primary); font: 600 13px "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { button { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease; } }
+button:active:not(:disabled) { transform: translateY(0); }
 button:disabled { opacity: .4; cursor: not-allowed; }
-button:hover:not(:disabled) { background: var(--bg-well); }
+@media (hover: hover) { button:not(:disabled):hover { background: var(--bg-elevated); border-color: #52525B; color: var(--text-primary); } .filters button:not(:disabled):not([aria-pressed=true]):hover, .idbtn:not(:disabled):not([aria-pressed=true]):hover { background: #1E1E24; border-color: var(--border-strong); } }
 button.primary { background: var(--text-primary); color: var(--bg-canvas); }
-button.primary:hover:not(:disabled) { background: #FFFFFF; border-color: #FFFFFF; }
+@media (hover: hover) { button.primary:not(:disabled):hover { background: #FFFFFF; border-color: #FFFFFF; color: #0D0D0F; box-shadow: 0 0 0 1px #FFFFFF, 0 4px 12px rgba(255,255,255,.12); transform: translateY(-1px); } button.primary:not(:disabled):active { transform: translateY(0); box-shadow: none; } .stampbtn:not(:disabled):hover { transform: rotate(-2deg); background: #1E1E24; } }
 .filters { gap: 4px; }
 .filters button { border-color: var(--border-hairline); }
 .filters [aria-pressed=true], .idbtn[aria-pressed=true] { background: var(--text-primary); color: var(--bg-canvas); border-color: var(--text-primary); }

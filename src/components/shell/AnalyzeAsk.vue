@@ -46,15 +46,16 @@ onMounted(()=>dialog.value?.showModal())
 .tile-head{background:var(--bg-canvas);border-bottom:1px solid var(--text-primary)}
 .tile-head h2{display:flex;flex-direction:column;align-items:flex-start;gap:0}
 .kick{font:500 .64rem var(--mono);letter-spacing:.12em;color:var(--accent)}
-.ttl{font:400 1.45rem/1.15 var(--serif)}
+.ttl{font:700 1.45rem/1.15 var(--serif)}
 .presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .presets small{width:100%;font:500 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
-.presets button{padding:4px 10px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--bg-card-subtle));color:var(--text-primary);font:500 .74rem var(--mono);border-radius:2px;cursor:pointer;transition:background .12s,transform .1s}
-.presets button:hover{background:color-mix(in srgb,var(--accent) 18%,var(--bg-card-subtle))}
-.presets button:active{transform:scale(.97)}
+.presets button{padding:4px 10px;border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--bg-card-subtle));color:var(--text-primary);font:500 .74rem var(--mono);border-radius:2px;cursor:pointer;}
+@media(hover:hover){.presets button:hover{background:#1E1E24;border-color:var(--text-primary)}}
+.presets button:active{transform:translateY(0)}
 .preview{border:1px solid var(--border-hairline);background:var(--bg-well);padding:10px 12px}
 .preview h3{font:500 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:0 0 4px}
-.preview strong{font:400 1.5rem var(--serif);color:var(--success)}
+.preview strong{font:700 1.5rem var(--serif);color:var(--success)}
 .submit,.ask-dialog button.primary{background:var(--text-primary);color:var(--bg-canvas);border-radius:2px}
 @media(prefers-reduced-motion:reduce){.presets button{transition:none}}
+@media(prefers-reduced-motion:no-preference){.presets button{transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,transform 150ms ease,box-shadow 150ms ease}}
 </style>

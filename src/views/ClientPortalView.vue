@@ -261,7 +261,7 @@ const signedDate = computed(() => req.value ? req.value.createdAt.slice(0, 10) :
 
 <style scoped>
 .paper {
-  --serif: "Instrument Serif", Georgia, serif; --mono: "JetBrains Mono", Consolas, monospace;
+  --mono: "JetBrains Mono", Consolas, monospace;
   color-scheme: dark; background: var(--bg-canvas); color: var(--text-primary); min-height: 100%;
   font: 14px/1.55 "Plus Jakarta Sans", sans-serif; display: grid; align-content: start; gap: 16px;
   padding: clamp(16px, 3vw, 40px); max-width: 1120px; margin-inline: auto; min-width: 0;
@@ -271,7 +271,7 @@ const signedDate = computed(() => req.value ? req.value.createdAt.slice(0, 10) :
 .paper :is(h1, h2, p, blockquote, dl, dd, fieldset) { margin: 0; }
 .mono, .serif { font-variant-numeric: tabular-nums; }
 .mono { font-family: var(--mono); }
-.serif { font-family: var(--serif); font-weight: 400; }
+.serif { font-family: var(--serif); font-weight:700; }
 .muted { color: var(--text-muted); font-size: 13px; }
 .eyebrow { font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
 .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -284,12 +284,12 @@ const signedDate = computed(() => req.value ? req.value.createdAt.slice(0, 10) :
 .bar label { display: grid; gap: 4px; min-width: 0; flex: 1 1 220px; }
 select, input:not([type=radio]) { min-height: 44px; width: 100%; padding: 8px 12px; border: 1px solid var(--border-hairline); border-radius: 2px; background: var(--bg-card-subtle); color: var(--text-primary); font: 14px "Plus Jakarta Sans", sans-serif; }
 .sheet { background: var(--bg-card-subtle); border: 1px solid var(--border-hairline); border-top: 3px solid var(--text-primary); padding: clamp(16px, 2.4vw, 32px); display: grid; align-content: start; gap: 14px; position: relative; min-width: 0; }
-h1 { font: 400 clamp(34px, 5vw, 60px)/1.04 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
-h1 em { font-style: italic; color: #F5F5F7; }
-h2 { font: 400 clamp(26px, 3vw, 34px)/1.1 var(--serif); }
+h1 { font: 700 clamp(34px, 5vw, 60px)/1.04 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
+h1 em { font-style: normal; color: #F5F5F7; }
+h2 { font: 700 clamp(26px, 3vw, 34px)/1.1 var(--serif); }
 .id { font-size: 12px; color: var(--text-muted); }
 .meta { color: var(--text-secondary); font-size: 12px; }
-blockquote { border-left: 3px solid var(--border-strong); padding: 4px 0 4px 14px; font: italic 400 22px/1.35 var(--serif); color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+blockquote { border-left: 3px solid var(--border-strong); padding: 4px 0 4px 14px; font: 500 22px/1.35 var(--serif); color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
 .chip { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 4px 8px; border: 1px solid var(--border-hairline); background: var(--bg-canvas); font-size: 12px; }
 .chip i { font: 600 9px var(--mono); letter-spacing: .08em; font-style: normal; padding: 1px 5px; border: 1.5px solid; transform: rotate(-2deg); }
 .chip i.in { color: var(--success); } .chip i.out { color: var(--danger); }
@@ -313,20 +313,24 @@ fieldset input { accent-color: var(--success); width: auto; min-height: 0; margi
 .bundle { display: grid; gap: 3px; min-width: 0; }
 .calc { font-size: 12.5px; } .plus { color: var(--success); } .minus { color: var(--warning); }
 .item { font-size: 13px; color: var(--text-secondary); } .tiny { font-size: 11px; color: var(--text-muted); }
-button { min-height: 48px; padding: 10px 18px; border: 1px solid var(--text-primary); border-radius: 2px; background: transparent; color: var(--text-primary); font: 700 13px "Plus Jakarta Sans", sans-serif; cursor: pointer; transition: transform .12s ease-out, background-color .15s, opacity .15s; }
-button:active:not(:disabled) { transform: scale(.97); }
+button { min-height: 48px; padding: 10px 18px; border: 1px solid var(--text-primary); border-radius: 2px; background: transparent; color: var(--text-primary); font: 700 13px "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { button { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease; } }
+button:active:not(:disabled) { transform: translateY(0); }
 button:disabled { opacity: .4; cursor: not-allowed; }
 button.primary { background: var(--text-primary); color: var(--bg-canvas); }
-button.primary:hover:not(:disabled) { background: #FFFFFF; border-color: #FFFFFF; }
+@media (hover: hover) {
+  button:not(:disabled):hover { background: var(--bg-elevated); border-color: #52525B; color: var(--text-primary); }
+  button.primary:not(:disabled):hover, button.swap:not(:disabled):hover { background: #FFFFFF; border-color: #FFFFFF; color: #0D0D0F; box-shadow: 0 0 0 1px #FFFFFF, 0 4px 12px rgba(255,255,255,.12); transform: translateY(-1px); }
+  button.primary:not(:disabled):active, button.swap:not(:disabled):active { transform: translateY(0); box-shadow: none; }
+}
 button.swap { background: var(--success); border-color: var(--success); }
-button.swap:hover:not(:disabled) { background: var(--text-primary); border-color: var(--text-primary); }
 .opt > button { margin-top: auto; }
-button.ghost:hover { background: var(--bg-well); }
+@media (hover: hover) { button.ghost:not(:disabled):hover { background: #1E1E24; color: var(--text-primary); } }
 .sign { gap: 12px; }
 .namef { display: grid; gap: 4px; font-weight: 600; max-width: 420px; }
 .sigbox { border: 1px solid var(--border-hairline); border-bottom: 2px solid var(--text-primary); background: var(--bg-canvas); padding: 14px 18px 10px; display: grid; gap: 4px; }
 .sigbox.live { border-color: var(--border-focus); border-bottom-color: var(--border-focus); }
-.sig { font: italic 400 clamp(32px, 4.4vw, 52px)/1.1 var(--serif); color: var(--border-focus); overflow-wrap: anywhere; }
+.sig { font: italic 400 clamp(32px, 4.4vw, 52px)/1.1 var(--signature); color: var(--border-focus); overflow-wrap: anywhere; }
 .sigbox:not(.live) .sig { color: var(--text-muted); font-size: 28px; }
 .seal-meta { font-size: 11px; color: var(--text-muted); overflow-wrap: anywhere; }
 .receipt { border-top-color: var(--success); }

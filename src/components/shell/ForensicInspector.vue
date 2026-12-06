@@ -105,8 +105,10 @@ mark{background:color-mix(in srgb,var(--warning) 28%,transparent);color:inherit;
 .nlp-sum{margin:0;font-size:.7rem;color:var(--text-secondary)}
 .conf-bar{height:3px;background:var(--bg-well)}
 .conf-bar i{display:block;height:100%;background:var(--success);transition:width .25s cubic-bezier(.2,0,0,1)}
-.copy-btn,.link-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--border-hairline);background:var(--bg-card-subtle);color:var(--text-primary);font:600 .72rem var(--mono);cursor:pointer;transition:background .15s,color .15s,transform .1s}
-.copy-btn:active,.link-btn:active{transform:scale(.97)}
+.copy-btn,.link-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--border-hairline);background:var(--bg-card-subtle);color:var(--text-primary);font:600 .72rem var(--mono);cursor:pointer}
+.copy-btn:active,.link-btn:active{transform:translateY(0)}
+@media(hover:hover){.copy-btn:hover,.link-btn:hover{background:var(--bg-elevated);border-color:#52525B;color:var(--text-primary)}}
+@media(prefers-reduced-motion:no-preference){.copy-btn,.link-btn{transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,transform 150ms ease,box-shadow 150ms ease}}
 .copy-btn.done,.link-btn.done{background:var(--success);border-color:var(--success);color:var(--bg-card-subtle)}
 .share-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0 2px;border-top:1px solid var(--border-hairline)}
 .reply{font-family:var(--serif);font-size:1.02rem;line-height:1.5}

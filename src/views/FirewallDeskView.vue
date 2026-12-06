@@ -84,23 +84,23 @@ function decide(row:{id:string},e:Event){
   </section><ForensicInspector :row="selected"/></div></div></template>
 
 <style>
-.desk{height:auto;min-height:calc(100dvh - 84px);padding:0 16px 16px;gap:12px}
+.desk{height:auto;min-height:calc(100dvh - 84px);padding:0 16px 16px;gap:14px}
 .desk .work-split{flex:none;height:clamp(560px,80dvh,860px)}
 .desk .tile{border-radius:2px;background:var(--bg-card-subtle);border:1px solid var(--border-hairline);box-shadow:0 1px 0 var(--border-hairline)}
-.desk .tile-head{height:auto;min-height:48px;padding:8px 16px;border-bottom:1px solid var(--border-hairline);background:var(--bg-canvas)}
+.desk .tile-head{height:auto;min-height:48px;padding:8px 18px;border-bottom:1px solid var(--border-hairline);background:var(--bg-canvas)}
 .desk .tile-head h2{display:flex;flex-direction:column;align-items:flex-start;gap:0;font-weight:400}
 .desk .tile-head h2 .kick{font:500 .64rem var(--mono);letter-spacing:.12em;color:var(--accent)}
-.desk .tile-head h2 .ttl{font:400 1.3rem/1.15 var(--serif);letter-spacing:-.01em;color:var(--text-primary)}
+.desk .tile-head h2 .ttl{font:700 1.3rem/1.15 var(--serif);letter-spacing:-.01em;color:var(--text-primary)}
 .desk .tile-head h2 .count{margin-top:2px}
-.desk h1{font:400 clamp(2rem,3vw,2.8rem)/1.05 var(--serif);letter-spacing:-.015em}
+.desk h1{font:700 clamp(2rem,3vw,2.8rem)/1.05 var(--serif);letter-spacing:-.015em}
 .desk .kicker{font:500 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .desk .count{background:var(--bg-well);color:var(--text-secondary)}
 .hero-ribbon{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr)) minmax(0,1.2fr);border:1px solid var(--text-primary);background:var(--bg-card-subtle);box-shadow:3px 3px 0 var(--text-primary)}
-.hero-ribbon>div{padding:14px 18px;display:grid;align-content:center;gap:4px;min-width:0}
+.hero-ribbon>div{padding:16px 20px;display:grid;align-content:center;gap:4px;min-width:0}
 .hero-ribbon>div+div{border-left:1px solid var(--border-hairline)}
 .hero-ribbon small{font-size:.64rem;letter-spacing:.1em;color:var(--text-muted)}
 .hero-ribbon span{font-size:.72rem;color:var(--text-secondary)}
-.hero-metric-primary strong{font:400 clamp(2.4rem,4.6vw,4rem)/1 var(--serif);letter-spacing:-.02em;color:var(--success);font-variant-numeric:tabular-nums}
+.hero-metric-primary strong{font:700 clamp(2.4rem,4.6vw,4rem)/1 var(--serif);letter-spacing:-.02em;color:var(--success);font-variant-numeric:tabular-nums}
 .hero-metric-primary strong em{font:500 .32em var(--mono);font-style:normal;letter-spacing:.08em;color:var(--text-muted);margin-right:.3em}
 .hero-cell strong{font-size:clamp(1.5rem,2.2vw,2rem);font-weight:500;line-height:1.1}
 .hero-ribbon .ok{color:var(--success)}.hero-ribbon .bad{color:var(--danger)}.hero-ribbon .warn{color:var(--warning)}
@@ -110,7 +110,7 @@ function decide(row:{id:string},e:Event){
 .sw{display:inline-block;width:8px;height:8px;margin:0 4px 0 6px}
 .desk .ledger th{background:var(--bg-canvas)}
 .desk .ledger tr.selected{background:var(--bg-well);box-shadow:inset 3px 0 0 var(--accent)}
-.desk .request-line{font-family:var(--serif);font-size:1rem;font-weight:400}
+.desk .request-line{font-family:var(--sans);font-size:.9rem;font-weight:600}
 @media(hover:hover){.desk .ledger tr:not(.selected):hover td{background:var(--bg-canvas)}}
 @media(max-width:1000px){.hero-ribbon{grid-template-columns:1fr 1fr}.hero-ribbon>div:first-child{grid-column:1/-1}.hero-ribbon>div:nth-child(n+3){border-top:1px solid var(--border-hairline)}.hero-ribbon>div:nth-child(2){border-left:0;border-top:1px solid var(--border-hairline)}.desk .work-split{height:auto}}
 @media(prefers-reduced-motion:reduce){.verdict-bar i{transition:none}}

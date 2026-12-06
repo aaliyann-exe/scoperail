@@ -182,6 +182,20 @@ export const useScopeStore = defineStore('scope', () => {
       reclassify(data)
     })
   }
+  function setModuleEffort(moduleId: string, hours: number) {
+    const mod = state.value.modules.find(m => m.id === moduleId)
+    if (!mod || !Number.isFinite(hours)) return
+    const next = Math.max(1, Math.min(200, Math.round(hours)))
+    if (next === mod.effortHours) return
+    commit(data => {
+      const m = data.modules.find(x => x.id === moduleId)!
+      m.effortHours = next
+      for (const r of data.requests.filter(row => row.resolution === 'open' && row.projectId === m.projectId)) {
+        Object.assign(r, analyzeRequest(r, data, r.id))
+        if (r.workflowStatus !== 'halted') r.workflowStatus = openWorkflow(r.verdict)
+      }
+    })
+  }
   function resetDemoData() {
     past.value = []; future.value = []; persona.value = 'agency-pm'; selectedRequestId.value = null
     replace(initial())
@@ -232,7 +246,7 @@ export const useScopeStore = defineStore('scope', () => {
     rescuedBurnPkr: computed(() => state.value.requests.reduce((sum,r) => sum + (['swapped','paid-approved'].includes(r.resolution) ? r.burnPkr : 0), 0)),
     canUndo: computed(() => !!past.value.length), canRedo: computed(() => !!future.value.length),
     undo, redo, setPolicy, resetDemoData, swapCandidates, analyzeAndAddRequest, updateRequestInline, approvePaidChangeOrder,
-    executeZeroCostSwap, addSowClause, toggleSowClause,
+    executeZeroCostSwap, addSowClause, toggleSowClause, setModuleEffort,
     selectRequest(id: string | null) { if (id !== null) request(id); selectedRequestId.value = id },
     setPersona(value: PersonaRole | 'agency_pm' | 'client_stakeholder') { if (!['agency-pm', 'client', 'agency_pm', 'client_stakeholder'].includes(value)) return; persona.value = value === 'agency_pm' ? 'agency-pm' : value === 'client_stakeholder' ? 'client' : value },
     exportCsv: () => exporters.exportCsv(state.value.requests),
