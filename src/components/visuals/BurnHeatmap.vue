@@ -15,21 +15,23 @@ const days = computed(()=>{
     const burn = requests.reduce((s,r)=>s+r.burnPkr,0)
     const breach = requests.some(r=>r.projectedMarginPct<store.minMarginFloorPct || ('workflowStatus' in r && r.workflowStatus==='halted'))
     const level = breach?'breach':hours>8?'peak':hours>2?'medium':hours?'low':'none'
-    return {date:day.date,hours,burn,level, label:day.date+' · '+hours+'h · PKR '+money(burn)+' · '+level}
+    const state = {breach:'margin breach',peak:'peak burn',medium:'medium burn',low:'low burn',none:'no open burn'}[level]
+    return {date:day.date,hours,burn,level, state,label:day.date+' (UTC) · '+hours+'h unbilled · PKR '+money(burn)+' · '+state}
   })
 })
+const selectedDay = computed(()=>days.value.find(d=>d.date===props.date))
 const total = computed(()=>days.value.reduce((s,d)=>s+d.burn,0))
 const weekLabels = computed(()=>days.value.filter((_,i)=>i%7===0))
 const weekday = (date:string)=>new Date(date).toLocaleDateString('en-GB',{weekday:'narrow',timeZone:'UTC'})
 </script>
 <template>
   <section class="tile heat-tile" aria-labelledby="heat-title">
-    <div class="tile-head"><h2 id="heat-title"><Grid2X2/>Scope-creep burn</h2><small><CalendarDays/>12 weeks</small></div>
-    <div class="heat-body"><div class="heat-total"><small>Unbilled burn</small><strong><em>PKR</em> {{money(total)}}</strong><span>{{days.filter(d=>d.hours).length}} active days</span></div>
+    <div class="tile-head"><h2 id="heat-title"><Grid2X2/>Scope-creep burn</h2><small><CalendarDays/>12 weeks · UTC</small></div>
+    <div class="heat-body"><div class="heat-total"><small>Unbilled burn</small><strong><em>PKR</em> {{money(total)}}</strong><span>{{days.filter(d=>d.hours).length}} active days</span><button v-if="date" class="day-reset" :aria-label="'Clear day filter '+date" @click="emit('filter','')">Clear day · {{dateLabel(date)}}</button></div>
       <div class="calendar"><div class="weekdays"><span v-for="d in days.slice(0,7)" :key="d.date">{{weekday(d.date)}}</span></div>
         <div class="heat-grid"><button v-for="d in days" :key="d.date" :class="d.level" :aria-pressed="date===d.date" :aria-label="d.label" :title="d.label" @click="emit('filter',date===d.date?'':d.date)"/></div>
         <div class="date-range"><span>{{weekLabels[0] && dateLabel(weekLabels[0].date)}}</span><span>{{days.length && dateLabel(days[days.length-1].date)}}</span></div>
       </div></div>
-    <div class="heat-footer"><span>Daily intensity</span><span class="heat-key">Less <i/><i class="low"/><i class="medium"/><i class="peak"/> More</span><span class="heat-key"><i class="breach"/> Breach</span></div>
+    <div class="heat-footer"><span v-if="selectedDay" class="mono" role="status">{{selectedDay.label}}</span><span v-else>Click a day to filter requests</span><span class="heat-key">Less <i/><i class="low"/><i class="medium"/><i class="peak"/> More</span><span class="heat-key"><i class="breach"/> Breach</span></div>
   </section>
 </template>
